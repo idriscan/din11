@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soru Çalışma Platformu</title>
+    <style>
+        :root {
+            --bg-color: #f4f6f9;
+            --text-color: #333;
+            --card-bg: #ffffff;
+            --primary-color: #4CAF50; /* Default Tema Rengi */
+            --border-color: #e1e4e8;
+            --hover-bg: #f0f0f0;
+        }
+
+        body.dark-mode {
+            --bg-color: #121212;
+            --text-color: #e0e0e0;
+            --card-bg: #1e1e1e;
+            --border-color: #333;
+            --hover-bg: #2c2c2c;
+        }
+
+        * {
+            box-sizing: border-box;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .header-container {
+            width: 100%;
+            max-width: 800px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .controls {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            background-color: var(--card-bg);
+            color: var(--text-color);
+            border: 2px solid var(--primary-color);
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-color);
+            color: #fff;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        .theme-picker {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 5px;
+        }
+
+        .color-dot {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        
+        .color-dot:hover {
+            transform: scale(1.2);
+        }
+
+        .progress-container {
+            width: 100%;
+            max-width: 800px;
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            height: 10px;
+            margin-bottom: 30px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .progress-bar {
+            height: 100%;
+            background-color: var(--primary-color);
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        .questions-container {
+            width: 100%;
+            max-width: 800px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .question-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .question-title {
+            font-size: 1.1em;
+            font-weight: 600;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        .answer-box {
+            margin-top: 15px;
+            padding: 15px;
+            background-color: var(--hover-bg);
+            border-left: 4px solid var(--primary-color);
+            border-radius: 4px;
+            display: none;
+            font-weight: 500;
+            animation: fadeIn 0.4s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            margin-top: 30px;
+            margin-bottom: 10px;
+            border-bottom: 2px solid var(--primary-color);
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-container">
+        <h2>Çalışma Notları</h2>
+        <div class="controls">
+            <button class="btn" onclick="toggleDarkMode()">☀️/🌙 Tema Değiştir</button>
+            <button class="btn" onclick="showAll()">👀 Hepsini Göster</button>
+            <button class="btn" onclick="hideAll()">🙈 Hepsini Gizle</button>
+        </div>
+    </div>
+
+    <div style="margin-bottom: 20px; text-align: center;">
+        <small style="margin-bottom: 5px; display: block;">Tema Rengi Seç:</small>
+        <div class="theme-picker" id="colorPicker"></div>
+    </div>
+
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <div class="questions-container" id="qContainer">
+        
+        <h3 class="section-title">Tarih Soruları</h3>
+
+        <div class="question-card">
+            <p class="question-title">Soru 3: "Bağdat Fatihi" ünvanı ile bilinen IV. Murat'ın Safeviler ile imzaladığı ve bugünkü Türkiye İran sınırını büyük ölçüde belirleyen antlaşma?</p>
+            <button class="btn toggle-btn" onclick="toggleAnswer(this)">Cevabı Göster</button>
+            <div class="answer-box">Cevap: A) Kasr-ı Şirin</div>
+        </div>
+
+        <div class="question-card">
+            <p class="question-title">Soru 6: Osmanlı Devleti ile Avusturya arasında yapılan antlaşma hükümleri dikkate alındığında yargılardan hangisine ulaşılabilir?</p>
+            <button class="btn toggle-btn" onclick="toggleAnswer(this)">Cevabı Göster</button>
+            <div class="answer-box">Cevap: E) Osmanlı Devleti'nin Avusturya üzerindeki etkisini zamanla kaybettiği</div>
+        </div>
+
+        <div class="question-card">
+            <p class="question-title">Soru 7: Aşağıdakilerden hangisi Osmanlı Devleti'nin Lehistan politikası değişikliğinin sebeplerindendir?</p>
+            <button class="btn toggle-btn" onclick="toggleAnswer(this)">Cevabı Göster</button>
+            <div class="answer-box">Cevap: E) Değişen siyasi rekabet içerisinde güçler dengesinin değişmesi</div>
+        </div>
+
+        <div class="question-card">
+            <p class="question-title">Soru 8: Aşağıdakilerden hangisi Karlofça Antlaşması sonrası Osmanlı Devleti'nde görülen değişimlerden biri değildir?</p>
+            <button class="btn toggle-btn" onclick="toggleAnswer(this)">Cevabı Göster</button>
+            <div class="answer-box">Cevap: E) Osmanlı-Fransız ilişkileri gelişmeye, Fransa Osmanlı nezdinde giderek itibar kazanmaya başladı.</div>
+        </div>
+
+        <div class="question-card">
+            <p class="question-title">Soru 9: Osmanlı-Safevi ilişkilerinin bozulmasının temelinde yatan sebepler... hangisi kapsamın dışında kalır?</p>
+            <button class="btn toggle-btn" onclick="toggleAnswer(this)">Cevabı Göster</button>
+            <div class="answer-box">Cevap: C) Orta Doğu-Orta Asya ticaret yolu bağlantısının kesilmesi</div>
+        </div>
+
+        <div class="question-card">
+            <p class="question-title">Soru 10: Bu paragrafa göre Kutsal İttifak ile ilgili hangisine ulaşılabilir?</p>
+            <button class="btn toggle-btn" onclick="toggleAnswer(this)">Cevabı Göster</button>
+            <div class="answer-box">Cevap: B) Osmanlı'yı Avrupa'dan atma fikri Avrupa devletlerini birleştirmiştir.</div>
+        </div>
+
+        <h3 class="section-title">Din Kültürü ve Ahlak Bilgisi (Açık Uçlu)</h3>
+
+        <div class="question-card">
+            <p class="question-title">1. Kur'an-ı Kerim'de geçen 'salih amel' kavramını açıklayınız.</p>
+            <button class="btn toggle-btn" onclick="toggleAnswer(this)">Cevabı Göster</button>
+            <div class="answer-box">Cevap: Allah'ın rızasına uygun, yararlı ve iyi işlerin tamamıdır.</div>
+        </div>
+
+        <div class="question-card">
+            <p class="question-title">2. Kur'an'da geçen 'takva' kavramını açıklayarak Müslüman hayatındaki önemini yazınız.</p>
+            <button class="btn toggle-btn" onclick="toggleAnswer(this)">Cevabı Göster</button>
+            <div class="answer-box">Cevap: Allah'ın emirlerine sıkıca uyup, yasaklarından sakınmaktır. İnsanı kötülükten korur.</div>
+        </div>
+
+        <div class="question-card">
+            <p class="question-title">3. Kur'an'da geçen 'ihlas' kavramının anlamını ve önemini açıklayınız.</p>
+            <button class="btn toggle-btn" onclick="toggleAnswer(this)">Cevabı Göster</button>
+            <div class="answer-box">Cevap: İbadetleri ve iyilikleri gösterişten uzak, sadece Allah rızası için yapmaktır.</div>
+        </div>
+
+        <div class="question-card">
+            <p class="question-title">4. Kur'an'da geçen 'hidayet' kavramını açıklayınız.</p>
+            <button class="btn toggle-btn" onclick="toggleAnswer(this)">Cevabı Göster</button>
+            <div class="answer-box">Cevap: Doğru yolu bulmak, Allah'ın insanlara rehberlik etmesi ve gerçeği göstermesidir.</div>
+        </div>
+
+        <div class="question-card">
+            <p class="question-title">5. Kur'an'da geçen kavramları doğru anlamanın İslam'ı doğru anlamaya katkısını açıklayınız.</p>
+            <button class="btn toggle-btn" onclick="toggleAnswer(this)">Cevabı Göster</button>
+            <div class="answer-box">Cevap: Dini hurafelerden ve yanlış yorumlardan uzak, özüne uygun yaşamamızı sağlar.</div>
+        </div>
+
+        <div class="question-card">
+            <p class="question-title">6. Kur'an'daki kavramların Müslümanların günlük hayatına etkisine iki örnek veriniz.</p>
+            <button class="btn toggle-btn" onclick="toggleAnswer(this)">Cevabı Göster</button>
+            <div class="answer-box">Cevap: 1- Ticarette dürüst olmak. 2- İhtiyaç sahiplerine yardım etmek.</div>
+        </div>
+
+        <div class="question-card">
+            <p class="question-title">7. Kur'an kavramlarının ahlaki davranışlara katkısını açıklayınız.</p>
+            <button class="btn toggle-btn" onclick="toggleAnswer(this)">Cevabı Göster</button>
+            <div class="answer-box">Cevap: İnsanı erdemli olmaya yöneltir, yalan ve adaletsizlik gibi kötülüklerden alıkoyar.</div>
+        </div>
+
+        <div class="question-card">
+            <p class="question-title">8. Kehf suresi 107-110. ayetlerde verilen mesajı açıklayınız.</p>
+            <button class="btn toggle-btn" onclick="toggleAnswer(this)">Cevabı Göster</button>
+            <div class="answer-box">Cevap: İman edip iyi işler yapanların Firdevs cennetiyle ödüllendirileceği ve ibadetlerde Allah'a ortak koşulmaması gerektiği vurgulanır.</div>
+        </div>
+
+    </div>
+
+    <script>
+        // --- Tema ve Renk Ayarları ---
+        const colors = [
+            '#4CAF50', '#2196F3', '#9C27B0', '#FF5722', 
+            '#E91E63', '#00BCD4', '#FF9800', '#607D8B',
+            '#3F51B5', '#009688', '#CDDC39', '#FFC107',
+            '#795548', '#8BC34A', '#673AB7', '#F44336'
+        ];
+
+        const colorPicker = document.getElementById('colorPicker');
+        colors.forEach(color => {
+            let dot = document.createElement('div');
+            dot.className = 'color-dot';
+            dot.style.backgroundColor = color;
+            dot.onclick = () => document.documentElement.style.setProperty('--primary-color', color);
+            colorPicker.appendChild(dot);
+        });
+
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+        }
+
+        // --- Soru Göster/Gizle ve Progress Bar Mantığı ---
+        const totalQuestions = document.querySelectorAll('.question-card').length;
+
+        function updateProgress() {
+            const visibleAnswers = document.querySelectorAll('.answer-box[style*="display: block"]').length;
+            const percentage = (visibleAnswers / totalQuestions) * 100;
+            document.getElementById('progressBar').style.width = percentage + '%';
+        }
+
+        function toggleAnswer(btn) {
+            const answerBox = btn.nextElementSibling;
+            if (answerBox.style.display === 'block') {
+                answerBox.style.display = 'none';
+                btn.innerText = 'Cevabı Göster';
+            } else {
+                answerBox.style.display = 'block';
+                btn.innerText = 'Cevabı Gizle';
+            }
+            updateProgress();
+        }
+
+        function showAll() {
+            document.querySelectorAll('.answer-box').forEach(box => box.style.display = 'block');
+            document.querySelectorAll('.toggle-btn').forEach(btn => btn.innerText = 'Cevabı Gizle');
+            updateProgress();
+        }
+
+        function hideAll() {
+            document.querySelectorAll('.answer-box').forEach(box => box.style.display = 'none');
+            document.querySelectorAll('.toggle-btn').forEach(btn => btn.innerText = 'Cevabı Göster');
+            updateProgress();
+        }
+    </script>
+</body>
+</html>
